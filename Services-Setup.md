@@ -85,6 +85,16 @@ account name to send to using `toot auth`.  Place this in `agaetr.ini` like so:
 This sender will *only* send if there is an image retrieved. Content warnings
 and the like are applied.
 
+
+
+#### Capture to JPG/PNG/PDF (output)
+
+Utilizes [cutycapt](http://cutycapt.sourceforge.net/). If [detox](http://detox.sourceforge.net/) is in
+`$PATH`, it will be used to sanitize the title string for use as a filename (you want this). Saves
+the output to the directory specified in `save_directory=` in the ini file. 
+
+
+
 #### Local Images For Tumblr, Daily Post, RSS, Email
 
 * **IMPORTANT**: If you are wanting to post locally-hosted images in your posts (e.g. if you're using `hooty`, below, or something similar), you will need to install
