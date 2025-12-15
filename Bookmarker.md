@@ -1,3 +1,12 @@
+use_kitty= <- don't need now
+save_directory=
+show_links= <- don't need now
+clean_links=
+show_images= <- don't need now
+
+
+
+
 `# -- Bookmarks ---------------------------------------------------------`  
 `bookmark-cmd "~/.newsboat/bookmark.sh"`  
 `bookmark-interactive yes`  
