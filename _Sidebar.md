@@ -27,13 +27,11 @@
 - [Feed Preprocessing](Setting-Up-Feeds#feed-preprocessing)
 - [Advanced Content Warnings](Setting-Up-Feeds#advanced-content-warning-system)
 - [Custom Service Creation](Flow-And-Philosophy#extension-points)
-- [Automation Setup](Usage#automated-operation)
 
 ## Technical Reference
 - [System Architecture](Flow-And-Philosophy#technical-architecture)
 - [Service Interface](Flow-And-Philosophy#service-architecture)
-- [Configuration Format](Setting-Up-Feeds#configuration-architecture)
-- [Troubleshooting](Usage#troubleshooting)
+ 
 
 ## Links
 - [GitHub Repository](https://github.com/uriel1998/agaetr)
