@@ -1,153 +1,368 @@
-### Shorteners and Archivers
+# Services Setup
 
-#### YOURLS  
+This guide covers configuring the various external services that agaetr can integrate with. Each service requires specific setup steps and configuration in the `agaetr.ini` file.
 
-Uses `curl` to make the API call.  Go to your already functional [YOURLS](https://yourls.org/) instance.  Get the API key (secret signature token) from the `Tools` page of your admin interface.  Place the URL of your instance and API key into `agaetr.ini`.  
+## Overview
 
-`yourls_api =`  
-`yourls_site =`  
+agaetr supports three categories of services:
 
-#### WAYBACK MACHINE
+1. **Output Services** - Where your content gets posted (social media, bookmarking, archives)
+2. **URL Services** - Link shortening and archival services
+3. **Utility Services** - Supporting services for content processing
 
-We are using `curl` with API keys. Get [your keys for the Internet Archive here](https://archive.org/account/s3.php) and then place them in agaetr.ini like so:
+All service configurations go in your `$HOME/.config/agaetr/agaetr.ini` file in the `[DEFAULT]` section.
 
-wayback_access = ACCESS_KEY
-wayback_secret = SECRET
+## Social Media Platforms
 
-If you put an access key in the INI file, that *turns on automatic archiving*.  To have those links appear in your social media post, you must *also* place into `agaetr.ini` whether your want archived links to `replace` the description, to `append` them to the description, have them be `separate` (the default), or to `ignore` them.
+### Mastodon (via toot)
 
-`ArchiveLinks = separate`
+**Required Tool**: [toot](https://github.com/ihabunek/toot/)
 
-You may additionally symlink `wayback.sh` like any of the outbound parsers to have it be called that way, but it won't add the URL to the posts.
-
-This *frequently* times out, and can take 1-3 minutes when it works properly.
-
-### Outbound Senders
-
-* Shaarli
-* Wallabag
-* Mastodon
-* Bluesky
-* Pixelfed
-* Tumblr
-* RSS     
-* Email            
-* Daily Post
-* Wayback Machine
-
-Note that each service has its own line in `agaetr.ini`.  Leave blank any
-you are not using; adding additional services should follow the pattern shown.  
-
-### Shaarli (output)
-
-Install and set up the [Shaarli-Client](https://github.com/shaarli/python-shaarli-client). If you already have pipx, this can be as simple as `pipx install shaarli-client`. Make sure you set up the configuration file for the client properly. Place the
-location of the binary into `agaetr.ini`.
-
-If no configuration is specified in the ini, the default config in `$XDG_DATA_HOME/shaarli/client.ini` will be used.  
-
-#### Wallabag (output)
-
-Install and set up [Wallabag-cli](https://github.com/Nepochal/wallabag-cli).
-If you already have pipx, this can be as simple as `pipx install wallabag-client`.
-Place the location of the binary into `agaetr.ini`.
-
-Note that shorteners and wallabag don't get along all the time.
-
-#### Mastodon via toot  (output)
-
-Install and set up [toot](https://github.com/ihabunek/toot/).  
-If you already have pipx, this can be as simple as `pipx install toot`.
-Place the location of the binary into `agaetr.ini`.
-
-Specify the account to use (see all accounts with `toot auth`) in `agaetr.ini`:
-
-`mastodon = username@mastodon.example.com`
-
-#### Bsky via bsky (output)
-
-We use [bsky](https://github.com/mattn/bsky) for Bluesky. You can download the
-binary from the [releases](https://github.com/mattn/bsky/releases) page.
-
-Install as per the directions, place the location of the binary into `agaetr.ini`.
-
-Note that if you're specifying an alternate (self-hosted) AT host, that should go *before* the handle and password when performing the `login` command.
-
-#### Pixelfed via toot (output)
-
-Install and set up [toot](https://github.com/ihabunek/toot/).  
-If you already have pipx, this can be as simple as `pipx install toot`.
-Place the location of the binary into `agaetr.ini` if you have not already for
-Mastodon.  Create a login for pixelfed as well (`toot login`).  Note the pixelfed
-account name to send to using `toot auth`.  Place this in `agaetr.ini` like so:
-
-`pixelfed = username@pixelfed.example.com`
-
-This sender will *only* send if there is an image retrieved. Content warnings
-and the like are applied.
-
-
-
-#### Capture to JPG/PNG/PDF (output)
-
-Utilizes [cutycapt](http://cutycapt.sourceforge.net/). If [detox](http://detox.sourceforge.net/) is in
-`$PATH`, it will be used to sanitize the title string for use as a filename (you want this). Saves
-the output to the directory specified in `save_directory=` in the ini file. 
-
-
-
-#### Local Images For Tumblr, Daily Post, RSS, Email
-
-* **IMPORTANT**: If you are wanting to post locally-hosted images in your posts (e.g. if you're using `hooty`, below, or something similar), you will need to install
-[picgo](https://github.com/PicGo/PicGo-Core) as well.  Put the full path to `picgo` in `agaetr.ini`.
-
-
-#### RSS via XMLStarlet (output)
-
-Install [XMLStarlet](https://xmlstar.sourceforge.net/) which may be as easy as
-`sudo apt install xmlstarlet` on Debian/Ubuntu.
-In `agaetr.ini` specify the path for the resulting xml file and the link where it
-will eventually be accessed from:
-```
-rss_output_path = /full/path/including/filename.xml
-self_link = https://location.of.xml.example.com/output.xml
-
-```
-#### Email (output)
-
-Fill in the appropriate bits in `agaetr.ini`.  The field `email_from` should be
-one valid email address, the field `email_to` may contain multiple addresses separated
-by a comma.
-
-smtp_server =
-smtp_port =
-smtp_username =
-smtp_password =
-email_from =
-email_to =
-
-#### Tumblr (output)
-
-Preferentially we use the python reimplementation of [gotumblr](https://github.com/admacro/gotumblr) found at [python_tumblr_poster](https://github.com/uriel1998/python_tumblr_poster). The configuration and environment variables for the python reimplementation are the same.  Follow the installation instructions for [python_tumblr_poster](https://github.com/uriel1998/python_tumblr_poster).  Place the environment variables and path to `run_tumblr.sh` (NOT the python file itself; that's so it'll pull in the venv created during installation) and where it writes the text file for posting in `agaetr.ini`.
-
-```
-gotumblr = /path/to/run_tumblr.sh
-textmd = /path/to/where/it/writes/a/text/file/text.md
-picgo = /usr/local/bin/picgo
-TUMBLR_BLOG_NAME=blogname
-TUMBLR_CONSUMER_KEY=see_readme_for_gotumblr
-TUMBLR_CONSUMER_SECRET=see_readme_for_gotumblr
-TUMBLR_OAUTH_TOKEN=see_readme_for_gotumblr
-TUMBLR_OAUTH_TOKEN_SECRET=see_readme_for_gotumblr
+**Installation**:
+```bash
+pipx install toot
 ```
 
-#### Daily Post (output)
+**Setup**:
+1. Add your Mastodon account:
+   ```bash
+   toot login
+   ```
+2. List available accounts to get the account identifier:
+   ```bash
+   toot auth
+   ```
+3. Configure in `agaetr.ini`:
+   ```ini
+   toot = /path/to/toot
+   mastodon = username@mastodon.example.com
+   ```
 
-In `agaetr.ini` set up your *directory* for daily posts.
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/toot.sh $PWD/out_enabled/toot.sh
+```
 
-`daily_post = /path/to/directory`
+### Bluesky
 
-It will create a markdown formatted text file of your links for each day, e.g.
+**Required Tool**: [bsky](https://github.com/mattn/bsky)
 
-`/path/to/dailypost/YYYYMMDD.md`
+**Installation**:
+1. Download binary from [releases page](https://github.com/mattn/bsky/releases)
+2. Install according to the project directions
 
-Additional processing and formatting is up to you. If you want YAML frontmatter or the like, you'll need to edit the sending script.
+**Setup**:
+1. Login with bsky:
+   ```bash
+   bsky login
+   ```
+   Note: For self-hosted AT Protocol instances, specify the host before handle and password
+2. Configure in `agaetr.ini`:
+   ```ini
+   bluesky = /path/to/bsky
+   ```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/bluesky.sh $PWD/out_enabled/bluesky.sh
+```
+
+### Pixelfed (via toot)
+
+**Required Tool**: [toot](https://github.com/ihabunek/toot/) (same as Mastodon)
+
+**Setup**:
+1. Add your Pixelfed account using toot:
+   ```bash
+   toot login
+   ```
+   (Connect to your Pixelfed instance instead of Mastodon)
+2. Note the account identifier from `toot auth`
+3. Configure in `agaetr.ini`:
+   ```ini
+   toot = /path/to/toot
+   pixelfed = username@pixelfed.example.com
+   ```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/pixelfed.sh $PWD/out_enabled/pixelfed.sh
+```
+
+**Note**: This sender only posts if an image is retrieved from the source article.
+
+### Tumblr
+
+**Required Tool**: [python_tumblr_poster](https://github.com/uriel1998/python_tumblr_poster)
+
+**Installation**:
+Follow the installation instructions for python_tumblr_poster, which includes setting up a Python virtual environment.
+
+**Setup**:
+1. Get Tumblr API credentials by registering an application
+2. Configure environment variables and paths in `agaetr.ini`:
+   ```ini
+   gotumblr = /path/to/run_tumblr.sh
+   textmd = /path/to/text.md
+   picgo = /path/to/picgo
+   TUMBLR_BLOG_NAME=your_blog_name
+   TUMBLR_CONSUMER_KEY=your_consumer_key
+   TUMBLR_CONSUMER_SECRET=your_consumer_secret
+   TUMBLR_OAUTH_TOKEN=your_oauth_token
+   TUMBLR_OAUTH_TOKEN_SECRET=your_oauth_token_secret
+   ```
+
+**Note**: For locally-hosted images, you'll need [picgo](https://github.com/PicGo/PicGo-Core) installed.
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/tumblr.sh $PWD/out_enabled/tumblr.sh
+```
+
+## Bookmarking and Read-Later Services
+
+### Shaarli
+
+**Required Tool**: [Shaarli-Client](https://github.com/shaarli/python-shaarli-client)
+
+**Installation**:
+```bash
+pipx install shaarli-client
+```
+
+**Setup**:
+1. Configure shaarli-client according to its documentation
+2. Set up the configuration file (usually `$XDG_DATA_HOME/shaarli/client.ini`)
+3. Configure in `agaetr.ini`:
+   ```ini
+   shaarli = /path/to/shaarli
+   shaarli_configs = config_name
+   ```
+
+If no configuration is specified, the default config will be used.
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/shaarli.sh $PWD/out_enabled/shaarli.sh
+```
+
+### Wallabag
+
+**Required Tool**: [Wallabag-cli](https://github.com/Nepochal/wallabag-cli)
+
+**Installation**:
+```bash
+pipx install wallabag-client
+```
+
+**Setup**:
+1. Configure wallabag-cli according to its documentation
+2. Configure in `agaetr.ini`:
+   ```ini
+   wallabag = /path/to/wallabag
+   ```
+
+**Note**: Shorteners and wallabag may not work well together.
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/wallabag.sh $PWD/out_enabled/wallabag.sh
+```
+
+## URL and Archive Services
+
+### YOURLS (URL Shortening)
+
+**Required**: A functioning [YOURLS](https://yourls.org/) instance
+
+**Setup**:
+1. Get your API key (secret signature token) from the Tools page of your YOURLS admin interface
+2. Configure in `agaetr.ini`:
+   ```ini
+   yourls_api = your_api_key_here
+   yourls_site = https://your-yourls-site.com
+   ```
+
+**Enable Service**:
+```bash
+ln -s $PWD/short_avail/yourls.sh $PWD/short_enabled/yourls.sh
+```
+
+### Wayback Machine (Internet Archive)
+
+**Required**: Internet Archive account with S3 API access
+
+**Setup**:
+1. Get your access keys from [Internet Archive S3 page](https://archive.org/account/s3.php)
+2. Configure in `agaetr.ini`:
+   ```ini
+   wayback_access = your_access_key
+   wayback_secret = your_secret_key
+   ```
+3. Configure how archived links appear in posts:
+   ```ini
+   ArchiveLinks = separate
+   ```
+   Options: `replace`, `append`, `separate` (default), `ignore`
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/wayback.sh $PWD/out_enabled/wayback.sh
+```
+
+**Note**: 
+- Adding an access key automatically enables archiving
+- This service frequently times out and can take 1-3 minutes when working
+- You can also symlink this as an output service, but archived URLs won't appear in posts
+
+## Communication Services
+
+### Email
+
+**Setup**:
+Configure SMTP settings in `agaetr.ini`:
+```ini
+smtp_server = your.smtp.server.com
+smtp_port = 587
+smtp_username = your_username
+smtp_password = your_password
+email_from = sender@example.com
+email_to = recipient1@example.com,recipient2@example.com
+```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/email.sh $PWD/out_enabled/email.sh
+```
+
+**Note**: For locally-hosted images, you'll need [picgo](https://github.com/PicGo/PicGo-Core) installed.
+
+### RSS Generation
+
+**Required Tool**: [XMLStarlet](https://xmlstar.sourceforge.net/)
+
+**Installation**:
+```bash
+sudo apt install xmlstarlet
+```
+
+**Setup**:
+Configure paths in `agaetr.ini`:
+```ini
+rss_output_path = /full/path/to/output.xml
+self_link = https://your-site.com/output.xml
+```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/rss_gen.sh $PWD/out_enabled/rss_gen.sh
+```
+
+**Note**: For locally-hosted images, you'll need [picgo](https://github.com/PicGo/PicGo-Core) installed.
+
+## Content Capture Services
+
+### Screenshot Capture (JPG/PNG)
+
+**Required Tool**: [cutycapt](http://cutycapt.sourceforge.net/)
+
+**Installation**:
+Install cutycapt according to your distribution's packages.
+
+**Setup**:
+Configure save directory in `agaetr.ini`:
+```ini
+save_directory = /path/to/save/captures
+```
+
+**Enable Services**:
+```bash
+# For JPG capture
+ln -s $PWD/out_avail/jpg_capture.sh $PWD/out_enabled/jpg_capture.sh
+
+# For PNG capture
+ln -s $PWD/out_avail/png_capture.sh $PWD/out_enabled/png_capture.sh
+```
+
+### PDF Capture
+
+**Required Tool**: [cutycapt](http://cutycapt.sourceforge.net/)
+
+**Setup**: Same as screenshot capture above.
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/pdf_capture.sh $PWD/out_enabled/pdf_capture.sh
+```
+
+## Content Management Services
+
+### Daily Post Creation
+
+**Setup**:
+Configure directory in `agaetr.ini`:
+```ini
+daily_post = /path/to/daily/posts/directory
+```
+
+This creates markdown files named `YYYYMMDD.md` with all the day's links.
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/daily_posts.sh $PWD/out_enabled/daily_posts.sh
+```
+
+**Note**: For locally-hosted images, you'll need [picgo](https://github.com/PicGo/PicGo-Core) installed.
+
+### HTML Save
+
+**Setup**:
+Configure save directory in `agaetr.ini`:
+```ini
+save_directory = /path/to/save/html/files
+```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/save_html.sh $PWD/out_enabled/save_html.sh
+```
+
+## Special Configuration Notes
+
+### Image Hosting for Certain Services
+
+For services that require local image hosting (Tumblr, Daily Posts, RSS, Email), install [picgo](https://github.com/PicGo/PicGo-Core):
+
+```ini
+picgo = /path/to/picgo
+```
+
+### Multiple Accounts
+
+For services that support multiple accounts (like Mastodon/Pixelfed via toot), you can specify which account to use with the service-specific configuration:
+
+```ini
+mastodon = account1@mastodon.social
+pixelfed = account2@pixelfed.social
+```
+ 
+
+## Service-Specific Limitations
+
+- **Pixelfed**: Only sends posts that include images
+- **Wayback Machine**: Often times out; be patient
+- **Wallabag**: May conflict with URL shorteners
+- **Email**: Supports multiple recipients separated by commas
+- **Capture Services**: Require GUI environment for cutycapt
+
+## Adding New Services
+
+To add support for a new service:
+
+1. Create a new script in `out_avail/` following the pattern of existing scripts
+2. The script should check if it's being sourced and define a `servicename_send` function
+3. The function receives standard variables: `$title`, `$description`, `$link`, `$imgurl`, etc.
+4. Add configuration options to `agaetr.ini` as needed
+5. Create a symlink in `out_enabled/` when ready to use
+
+See existing scripts in `out_avail/` for examples and templates.
