@@ -1,70 +1,171 @@
-## 3. Prerequisites
+# Installation Guide
 
-These are probably already installed or are easily available from your distro on linux-like distros:  
+## Prerequisites
 
-* [python3](https://www.python.org)  
-* [bash](https://www.gnu.org/software/bash/)  
-* [wget](https://www.gnu.org/software/wget/)  
-* [gawk](http://www.gnu.org/software/gawk/manual/gawk.html)  
-* [grep](http://en.wikipedia.org/wiki/Grep)  
-* [curl](http://en.wikipedia.org/wiki/CURL)  
-* [sed](https://en.wikipedia.org/wiki/Sed)
-* [detox](https://linux.die.net/man/1/detox)
-* [xmlstarlet](https://xmlstar.sourceforge.net/)
-* [imagemagick](https://www.imagemagick.org/)
-* [lynx](https://lynx.invisible-island.net/)
-* [pandoc](https://pandoc.org/)
-* [html-xml-utils](https://www.w3.org/Tools/HTML-XML-utils/README)
-* [pup](https://github.com/EricChiang/pup)  
-* [pipx](https://pipx.pypa.io/stable/installation/)
+### System Requirements
 
-On Debian/Ubuntu systems, you should be able to snag all these with:
+agaetr is designed for Linux-like systems and requires the following standard tools that are typically already installed or easily available from your distribution:
 
-`sudo apt install xmlstarlet html-xml-utils pandoc lynx imagemagick detox python3 bash wget gawk grep curl python3 pup`
+#### Essential System Tools
+- [python3](https://www.python.org) - Python 3.x interpreter
+- [bash](https://www.gnu.org/software/bash/) - Bash shell
+- [wget](https://www.gnu.org/software/wget/) - Web content retrieval
+- [curl](http://en.wikipedia.org/wiki/CURL) - Command line HTTP client
+- [gawk](http://www.gnu.org/software/gawk/manual/gawk.html) - GNU AWK
+- [grep](http://en.wikipedia.org/wiki/Grep) - Text pattern matching
+- [sed](https://en.wikipedia.org/wiki/Sed) - Stream editor
 
-### Python dependencies / pipx
+#### Content Processing Tools
+- [detox](https://linux.die.net/man/1/detox) - File name sanitization
+- [xmlstarlet](https://xmlstar.sourceforge.net/) - XML processing
+- [imagemagick](https://www.imagemagick.org/) - Image manipulation
+- [lynx](https://lynx.invisible-island.net/) - Text-based web browser
+- [pandoc](https://pandoc.org/) - Document converter
+- [html-xml-utils](https://www.w3.org/Tools/HTML-XML-utils/README) - HTML/XML utilities
+- [pup](https://github.com/EricChiang/pup) - Command-line HTML parser
 
-It is recommended that you use your your package installer's python packages as much as possible to install python dependencies.  On Debian/Ubuntu, this can be as easy as:
+#### Package Management
+- [pipx](https://pipx.pypa.io/stable/installation/) - Python application installer
 
-* `sudo apt install pipx python3-platformdirs python3-configargparse python3-requests python3-feedparser python3-bs4`
+On Debian/Ubuntu systems, install most dependencies with:
 
-If you do not, you should create a virtualenv for this project, as there are a number
-of python dependencies.  In the directory for `agaetr`:
-
-```
-python3 -m venv .
-source bin/activate
-pip install -U pip
-pip install -r requirements.txt
+```bash
+sudo apt install xmlstarlet html-xml-utils pandoc lynx imagemagick detox \
+    python3 bash wget gawk grep curl sed pipx python3-platformdirs \
+    python3-configargparse python3-requests python3-feedparser python3-bs4 pup
 ```
 
-It is recommended that you use `pipx` or similar tool or your package installer's python packages to the extent possible to install senders and helpers.
+### Python Dependencies
 
-## 4. Installation
+It is strongly recommended to use your package manager's Python packages when possible. The above `apt` command includes the most common ones.
 
-Clone or download the repository to the directory of your choice. Then:
+If using pip/pipx is necessary, install in this order:
 
-* Edit `agaetr.ini` (see instructions below)
+1. **Using system packages (preferred):**
+   ```bash
+   sudo apt install python3-platformdirs python3-configargparse \
+       python3-requests python3-feedparser python3-bs4
+   ```
 
-* Move configuration files and set executable bits.
+2. **Using virtual environment (if system packages unavailable):**
+   ```bash
+   cd /path/to/agaetr
+   python3 -m venv agaetr-env
+   source agaetr-env/bin/activate
+   pip install -U pip
+   pip install -r requirements.txt
+   ```
 
+3. **Using pipx for specific tools:**
+   ```bash
+   pipx install shaarli-client
+   pipx install wallabag-client
+   pipx install toot
+   ```
+
+## Installation Steps
+
+### 1. Download agaetr
+
+Clone or download the repository to your preferred directory:
+
+```bash
+git clone https://github.com/uriel1998/agaetr.git
+cd agaetr
 ```
+
+Or download and extract a release archive to your chosen location.
+
+### 2. Create Directory Structure
+
+Create the necessary configuration and data directories:
+
+```bash
 mkdir -p $HOME/.config/agaetr
-mkdir -p $HOME/.local/agaetr
-cp $PWD/agaetr.ini $HOME/.config/agaetr
-sudo chmod +x $PWD/agaetr_parse.py
-sudo chmod +x $PWD/agaetr_send.sh
-sudo chmod +x $PWD/agaetr.sh
-sudo chmod +x $PWD/muna.sh
+mkdir -p $HOME/.local/share/agaetr
 ```
 
-You will need some variety of posting mechanism and optionally an URL
-shortening mechanism. See [Services Setup](#5-services-setup) for details.
 
-Any service you would like to use needs to have a symlink made from the "avail"
-directory to the "enabled" directory. For example:
+### 3. Install Configuration Files
 
-* `ln -s $PWD/short_avail/yourls.sh $PWD/short_enabled/yourls.sh`
+Copy the sample configuration file:
 
-You may use as many "out" options as you care to; choose 0 or 1 shortening
-services.
+```bash
+cp agaetr.ini $HOME/.config/agaetr/agaetr.ini
+```
+
+
+### 4. Set Executable Permissions
+
+Make the main scripts executable:
+
+```bash
+chmod +x agaetr_parse.py
+chmod +x agaetr_send.sh
+chmod +x agaetr.sh
+chmod +x muna.sh
+chmod +x hooty.sh
+chmod +x bookmark.sh
+```
+
+### 5. Configure Service Scripts
+
+Any service you want to use needs to have a symlink created from the "avail" directory to the "enabled" directory.
+
+#### For Output Services
+
+Example - to enable Mastodon posting:
+```bash
+ln -s $PWD/out_avail/toot.sh $PWD/out_enabled/toot.sh
+```
+
+Available output services:
+- `bluesky.sh` - Bluesky social network
+- `daily_posts.sh` - Daily post compilation
+- `email.sh` - Email notifications
+- `jpg_capture.sh` - Screenshot capture as JPG
+- `pdf_capture.sh` - Web page capture as PDF
+- `pixelfed.sh` - Pixelfed image sharing
+- `png_capture.sh` - Screenshot capture as PNG
+- `rss_gen.sh` - RSS feed generation
+- `shaarli.sh` - Shaarli bookmarking
+- `toot.sh` - Mastodon posting
+- `tumblr.sh` - Tumblr posting
+- `wallabag.sh` - Wallabag read-later
+- `wayback.sh` - Internet Archive
+
+#### For URL Shortening Services
+
+Example - to enable YOURLS:
+```bash
+ln -s $PWD/short_avail/yourls.sh $PWD/short_enabled/yourls.sh
+```
+
+Available shortening services:
+- `yourls.sh` - YOURLS self-hosted shortener
+
+You may use as many output options as desired; choose 0 or 1 shortening service.
+
+## Initial Configuration
+
+### 1. Edit Configuration File
+
+Edit `$HOME/.config/agaetr/agaetr.ini` to configure your settings. The file contains:
+
+- **Default settings** for all feeds (content warnings, sensitivity)
+- **Service configurations** for each platform you want to use
+- **Feed definitions** for RSS sources you want to process
+- **Content warning rules** for automated content moderation
+
+
+## Next Steps
+
+After installation:
+
+1. **Configure Services**: Set up API keys and authentication for the social media platforms you want to use. See [Services Setup](Services-Setup.md).
+
+2. **Set Up Feeds**: Configure your RSS feeds and content options. See [Setting Up Feeds](Setting-Up-Feeds.md).
+
+3. **Test Operation**: Try pulling and pushing a few items manually before setting up automation.
+
+4. **Set Up Automation**: Consider setting up cron jobs for regular operation. See [Usage](Usage.md) for details.
