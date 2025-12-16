@@ -1,18 +1,41 @@
+# agaetr User Manual
 
-## Quick Navigation
+## Quick Start
+- [Home](Home)
+- [Installation](Installing-The-Main-Program)
+- [Services Setup](Services-Setup)
+- [Feed Configuration](Setting-Up-Feeds)
+- [Usage Guide](Usage)
 
-### Getting Started
-1. [Installation Guide](Installing-The-Main-Program.md) - Prerequisites and setup
-2. [Services Setup](Services-Setup.md) - Configure your social media accounts and services
-3. [Setting Up Feeds](Setting-Up-Feeds.md) - Configure RSS feeds and content options
-4. [Usage](Usage.md) - Running agaetr and command-line options
+## Core Documentation
+- [Flow and Philosophy](Flow-And-Philosophy)
+- [Feed Options](Setting-Up-Feeds#feed-configuration-options)
+- [Content Warnings](Setting-Up-Feeds#content-warning-system)
 
-### Core Concepts
-- [Flow and Philosophy](Flow-And-Philosophy.md) - How agaetr works internally
-- [Feed Options](Setting-Up-Feeds.md#feed-options) - Detailed feed configuration
-- [Advanced Content Warning](Setting-Up-Feeds.md#advanced-content-warning) - Content moderation system
+## Tools and Utilities
+- [Hooty - Interactive Posting](Hooty)
+- [Bookmarker - Newsboat Integration](Bookmarker)
+- [Muna and Utilities](Muna-and-Other-Utility-Programs)
 
-### Additional Tools
-- [Hooty](Hooty.md) - Interactive GUI posting tool
-- [Bookmarker](Bookmarker.md) - Integration with newsboat for bookmarking
-- [Muna and Utilities](Muna-and-Other-Utility-Programs.md) - Supporting utilities and scripts
+## Service Integration
+- [Social Media Platforms](Services-Setup#social-media-platforms)
+- [Bookmarking Services](Services-Setup#bookmarking-and-read-later-services)
+- [Archive Services](Services-Setup#url-and-archive-services)
+- [Communication Services](Services-Setup#communication-services)
+
+## Advanced Topics
+- [Feed Preprocessing](Setting-Up-Feeds#feed-preprocessing)
+- [Advanced Content Warnings](Setting-Up-Feeds#advanced-content-warning-system)
+- [Custom Service Creation](Flow-And-Philosophy#extension-points)
+- [Automation Setup](Usage#automated-operation)
+
+## Technical Reference
+- [System Architecture](Flow-And-Philosophy#technical-architecture)
+- [Service Interface](Flow-And-Philosophy#service-architecture)
+- [Configuration Format](Setting-Up-Feeds#configuration-architecture)
+- [Troubleshooting](Usage#troubleshooting)
+
+## Links
+- [GitHub Repository](https://github.com/uriel1998/agaetr)
+- [Issue Tracker](https://github.com/uriel1998/agaetr/issues)
+- [License](https://github.com/uriel1998/agaetr/blob/master/LICENSE)
