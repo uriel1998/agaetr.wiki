@@ -1,116 +1,158 @@
-## 6. Feeds Setup
+# Setting Up Feeds
 
-Information about your feeds goes into `agaetr.ini`.  Each feed is marked by a header line `[Feed#]` with a different number for each feed.  Hopefully, that's it.  
+This guide covers how to configure RSS feeds in agaetr, including basic feed configuration, preprocessing options, content warnings, and advanced filtering systems.
 
-If a feed is being preprocessed (see below) or you have the RSS as an
-XML file, you can put the filename directly into `agaetr.ini`, **RELATIVE TO `$XDG_CONFIG_HOME/agaetr`**.  
 
-The options are explained in [Feed Options](#8-feed-options) below.
+## Overview
 
-For example:
+Feed information is configured in `$HOME/.config/agaetr/agaetr.ini`. Each feed is defined in its own section with a unique identifier, starting from `[Feed1]` and incrementing for each additional feed.
 
-```
+## Basic Feed Configuration
+
+### Simple Feed Setup
+
+The most basic feed configuration requires only a URL:
+
+```ini
 [Feed1]
-url = /relative_path_to_xml_file/my_xml_file.xml
-sensitive = yes
-ContentWarning = no
-GlobalCW =
+url = https://example.com/rss.xml
+```
 
+### Complete Feed Configuration
+
+A fully configured feed might look like:
+
+```ini
 [Feed2]
 url = https://ideatrash.net/feed
 sensitive = yes
 ContentWarning = yes
 GlobalCW = ideatrash
-
 ```
 
-## 7. Feed Preprocessing
+## Overview
 
-While RSS is *supposed* to be a standard... it isn't. Too often there are unusual or irregular elements in an RSS feed.
+Feed information is configured in `$HOME/.config/agaetr/agaetr.ini`. Each feed is defined in its own section with a unique identifier, starting from `[Feed1]` and incrementing for each additional feed.
 
-While I've tried to make some of the more popular "odd" feeds - like YouTube and DeviantArt - work properly inside of `agaetr_parse.py`, I cannot check or code for every possibility.
+## Basic Feed Configuration
 
-If you have a feed with some unruly elements - such as the "Read more..." that Wordpress loves to put in my own feed, or how the "published articles" feed from tt-rss uses `<updated>` instead of `<pubDate>`, there is an option to put in a `sed` script or the like in `agaetr.ini`.  In this case, `src` is where the feed originally comes from, and `url` is where the processed feed goes to be picked up by `agaetr_parse.py`.  These three must be in this order: `src`, `cmd`, `url`, one per line, as below.
+### Simple Feed Setup
 
-```
-[Feed4]
-src = https://ideatrash.net/feed
-cmd = sed 's/<div class="more-link-wrapper">.*\]\]><\/description>/\]\]\><\/description>/g'
-url = /relative/path/to/xml/filename.xml
-```
+The most basic feed configuration requires only a URL:
 
-Again, you can specify the output filename for the feed location in `agaetr.ini`. This allows the use of the preprocessor without changing anything else.
-
-This isn't meant to be a comprehensive "fix" so much as an example to help get you started with your own unruly feeds.
-
-### Note about Shaarli feeds
-
-Please note that if you're importing a Shaarli feed, you will probably want to toggle "RSS direct links" in the Preferences menu, otherwise it links directly to your Shaarli, not to the thing your Shaarli is pointing at.
-
-## 8. Feed Options
-
-There are two places to configure feed options in `agaetr.ini`.
-
-In the default block, you can define the (duh) default options. For social media accounts that support content warnings and sensitive image markers (like Mastodon) you can configure if images are "sensitive" by default, whether the posts from `agaetr` are marked with content warning by default, and what strings (in the post title or tags) will *always* trigger the content warning.
-
-*Note*: Images are marked as sensitive if the content warning is triggered.
-
-```
-Sensitive = no
-ContentWarning = no
-GlobalCW = RSS-fed
-# These ALWAYS trigger a content warning
-filters =
-#filters = politics blog sex bigot supremacist nazi climate
-```
-
-In each feed's configuration, you can choose the default for *that feed*. For example, in *Feed1* below, images are marked sensitive, but there is *not* a content warning for any items in the feed.  
-
-In *Feed2* below, all images are marked sensitive and all posts are marked with a content warning of "ideatrash".  It will also mark the content warning with any other tags the post may have.
-
-In *Feed3* below, images are only marked sensitive if they are triggered by a content warning (from the "filter" line in the *Default* section), otherwise there are no content warnings and images are presented normally.
-
-```
+```ini
 [Feed1]
-url = /feeds/ideatrash_parsed.xml
-sensitive = yes
-ContentWarning = no
-GlobalCW =
+url = https://example.com/rss.xml
+```
 
+### Complete Feed Configuration
+
+A fully configured feed might look like:
+
+```ini
 [Feed2]
 url = https://ideatrash.net/feed
 sensitive = yes
 ContentWarning = yes
 GlobalCW = ideatrash
+```
 
+### Shaarli-Specific Configuration
+
+For Shaarli feeds:
+1. Enable "RSS direct links" in Shaarli preferences
+2. This ensures links point to the actual content, not your Shaarli instance
+3. Use the direct RSS feed URL from your Shaarli installation
+
+
+## Content Warning System
+
+agaetr includes a content warning system that can automatically flag sensitive content based on keywords.
+
+### Basic Content Warnings
+
+Content warnings are triggered by:
+1. **Global filters**: Keywords in the `filters` setting that apply to all feeds
+2. **Feed-specific settings**: Individual feed configurations
+3. **Advanced keyword matching**: Custom keyword groups (see below)
+
+### Content Warning Behavior
+
+When content warnings are triggered:
+- Posts are marked with appropriate content warning text
+- Images are automatically marked as sensitive
+- Multiple warning keywords are combined appropriately
+
+### Feed-Specific Content Warning Examples
+
+**Feed with no content warnings**:
+```ini
+[Feed1]
+url = /feeds/safe_content.xml
+sensitive = yes
+ContentWarning = no
+GlobalCW = 
+```
+
+**Feed with global content warning**:
+```ini
+[Feed2]
+url = https://news-site.com/feed
+sensitive = yes
+ContentWarning = yes
+GlobalCW = news
+```
+
+**Feed with conditional content warnings**:
+```ini
 [Feed3]
-url = https://ideatrash.net/feed
+url = https://mixed-content.com/feed
 sensitive = no
 ContentWarning = yes
-GlobalCW =
+GlobalCW = 
+```
+In this case, images are only marked sensitive when content warnings are triggered by filter keywords.
 
-# If a path, it must be relative to $XDG_DATA_HOME/agaetr and begin with a slash
-# $XDG_DATA_HOME *is* different if you're using Flatpak!
-# note the source and command.
-[Feed4]
-src = https://ideatrash.net/feed
-cmd = sed 's/<div class="more-link-wrapper">.*\]\]><\/description>/\]\]\><\/description>/g'
-url = /relative/path/to/xml/filename.xml
+## Advanced Content Warning System
 
+The advanced system allows you to create custom keyword groups that trigger specific content warning labels.
+
+### Advanced Content Warning Configuration
+
+Define keyword groups in numbered sections:
+
+```ini
+[CW1]
+keyword = discrimination
+matches = ableism ageism bigot classism diversity homophobia racism sexism transphobia nazi supremacist
+
+[CW2]
+keyword = uspol
+matches = trump politics judge climate congress senate policy government gop democrat impeachment
+
+[CW3]
+keyword = violence
+matches = gun death murder rape suicide terrorism violence weapons war torture
 ```
 
-## 9. Advanced Content Warning
+### Advanced Content Warning Rules
 
-If you need ideas for what tags/terms make good content warnings, the file `cwlist.txt` is included for your convenience. Because of how it matches, a filter of "abuse" should catch "child abuse" and "sexual abuse", etc. However, it matches whole words, so "war" should *not* catch "bloatware" or "warframe".
+- **keyword**: The content warning label that appears in posts
+- **matches**: Space-separated words that trigger this content warning
+- **Word matching**: Matches whole words, so "war" won't match "software" or "warframe"
+- **Partial matching**: "abuse" will match "child abuse" and "sexual abuse"
+- **Case insensitive**: Matching is not case-sensitive
 
-The advanced content warning system is configured in the `agaetr.ini` as well, following a similar format to the feeds:
 
-```
-[CW9]
-keyword = social-media
-matches = facebook twitter mastodon social-media online
-```
+### Content Warning Best Practices
 
-The "keyword" is what is outputted as the content warning, the space-separated line after matches is what strings will trigger that keyword as a content warning.  This will work on *all* feeds where `ContentWarning = yes` is configured.
+1. **Use descriptive keywords**: Make content warnings informative but not triggering themselves
+2. **Avoid sensitive words in keywords**: Don't use potentially harmful words as the keyword label
+3. **Group related concepts**: Combine similar topics under broader categories
+4. **Test your filters**: Use a few test feeds to verify your content warning system works as expected
+5. **Review periodically**: Update your keyword lists as new topics emerge
 
-### The keyword should **NOT** be a potentially sensitive word itself.
+### Sample Content Warning File
+
+agaetr includes a sample content warning list in `cwlist.txt` for reference. You can use this as a starting point for your own content warning system.
+
