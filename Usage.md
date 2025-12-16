@@ -1,18 +1,136 @@
-## 10. Usage
+# Usage Guide
 
-Standalone: /path/to/agaetr.sh [options]
+## Command-Line Interface
 
-*  --help:  show help
-* --locations: print config and data locations
-* --readme: display the README on the console
-* --version: report version  
-* --pull: draw in configured RSS sources
-* --push: push out from queue
-* --muna [URL]: unredirect a URL
-* --url [URL] --description [text]: add single url to outbound queue
+agaetr is controlled through the main script `agaetr.sh` with various command-line options.
 
-### IMPORTANT NOTE ABOUT CRON
+### Basic Syntax
 
-**If you run `agaetr` as a cron job, ensure that the cron job is
-run as the user (and with the environment) you used to set up the
-online services.**  
+```bash
+./agaetr.sh [options]
+```
+
+### Available Options
+
+#### Information and Help
+- `--help`: Display help information and available options
+- `--version`: Report the current version of agaetr
+- `--locations`: Print configuration and data directory locations
+- `--readme`: Display the README file on the console
+
+#### Feed Operations
+- `--pull`: Download and process configured RSS feeds
+- `--push`: Send queued items to enabled output services
+
+#### Single Item Operations
+- `--url [URL]`: Add a single URL to the outbound queue
+- `--description [text]`: Description text for single URL (use with --url)
+
+#### Utility Operations
+- `--muna [URL]`: Deobfuscate/unshorten a URL using the muna utility
+
+### Usage Examples
+
+#### Basic Operations
+
+**Pull new items from all configured feeds**:
+```bash
+./agaetr.sh --pull
+```
+
+**Send all queued items to enabled services**:
+```bash
+./agaetr.sh --push
+```
+
+**Pull and push in one command**:
+```bash
+./agaetr.sh --pull --push
+```
+
+#### Single Item Posting
+
+**Add a single URL with description**:
+```bash
+./agaetr.sh --url "https://example.com/article" --description "Interesting article about technology"
+```
+
+**Add a URL without description** (title will be fetched automatically):
+```bash
+./agaetr.sh --url "https://example.com/article"
+```
+## Operation Workflow
+
+### Normal Operation Cycle
+
+1. **Pull Phase**: agaetr downloads RSS feeds and processes them
+   - Fetches configured RSS feeds
+   - Applies preprocessing if configured
+   - Extracts article information
+   - Checks for duplicates
+   - Queues new items for posting
+
+2. **Push Phase**: agaetr sends queued items to services
+   - Processes oldest queued item first
+   - Deobfuscates URLs using muna
+   - Retrieves OpenGraph tags and images
+   - Applies content warning rules
+   - Sends to all enabled output services
+   - Marks item as processed
+
+### Data Flow
+
+```
+RSS Feeds → Pull → Processing → Queue → Push → Output Services
+     ↓
+ Preprocessing (if configured)
+     ↓
+ Content Analysis (CW, images)
+     ↓
+ Service Distribution
+```
+
+
+### Cron Job Best Practices
+
+1. **Use full paths**: Always use absolute paths to the agaetr.sh script
+2. **Environment variables**: Ensure the cron environment includes necessary variables
+3. **User context**: Run cron jobs as the same user who configured the services
+4. **Output handling**: Consider redirecting output to log files
+
+
+
+## Interactive Tools
+
+### Hooty - Interactive Posting
+
+agaetr includes `hooty.sh`, an interactive tool for immediate posting:
+
+```bash
+./hooty.sh
+```
+
+Hooty provides:
+- Interactive prompts for URL, title, and description
+- Service selection interface
+- Immediate posting to chosen services
+- Integration with agaetr's service framework
+
+See the [Hooty documentation](Hooty.md) for detailed usage.
+
+### Bookmarker - Newsboat Integration
+
+The bookmarker integrates with newsboat/newsbeuter for quick posting:
+
+```bash
+./bookmark.sh
+```
+
+Configure in newsboat's config:
+```
+bookmark-cmd "~/.newsboat/bookmark.sh"
+bookmark-interactive yes
+bookmark-autopilot no
+```
+
+See the [Bookmarker documentation](Bookmarker.md) for setup details.
