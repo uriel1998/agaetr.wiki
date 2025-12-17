@@ -169,6 +169,41 @@ pipx install wallabag-client
 ln -s $PWD/out_avail/wallabag.sh $PWD/out_enabled/wallabag.sh
 ```
 
+### Matrix
+It is intended to work with the **maubot-webhook** plugin:
+
+**Required Tools**
+
+* Maubot core: [https://github.com/maubot/maubot](https://github.com/maubot/maubot)
+* Webhook plugin: [https://github.com/jkhsjdhjs/maubot-webhook](https://github.com/jkhsjdhjs/maubot-webhook)
+
+**Setup**
+1. Configure Maubot with your Matrix server.
+2. Configure in `agaetr.ini`:
+   ```ini
+   MATRIXSERVER=https://matrix.example.com
+   MAUBOT_STATUS_WEBHOOK_INSTANCE=NameOfInstance
+   ```
+3. Configure the Maubot webhook plugin like so:
+   ```
+   path: /send
+   method: POST
+   room: '!ROOMIDENTIFIER'
+   message: |-
+        {{ json.title }}  
+        {{ json.body }}
+    message_format: markdown
+    message_type: m.notice
+    auth_type:
+    auth_token:
+    force_json: false
+    ignore_empty_messages: false
+    ```
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/matrix.sh $PWD/out_enabled/matrix.sh
+```
+
 ## URL and Archive Services
 
 ### YOURLS (URL Shortening)
@@ -210,7 +245,7 @@ ln -s $PWD/short_avail/yourls.sh $PWD/short_enabled/yourls.sh
 ln -s $PWD/out_avail/wayback.sh $PWD/out_enabled/wayback.sh
 ```
 
-**Note**: 
+**Note**:
 - Adding an access key automatically enables archiving
 - This service frequently times out and can take 1-3 minutes when working
 - You can also symlink this as an output service, but archived URLs won't appear in posts
@@ -345,7 +380,7 @@ For services that support multiple accounts (like Mastodon/Pixelfed via toot), y
 mastodon = account1@mastodon.social
 pixelfed = account2@pixelfed.social
 ```
- 
+
 
 ## Service-Specific Limitations
 
