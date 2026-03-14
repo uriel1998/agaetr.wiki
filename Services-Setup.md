@@ -186,9 +186,9 @@ It is intended to work with the **maubot-webhook** plugin:
    ```
 3. Configure the Maubot webhook plugin like so:
    ```
-   path: /send
+   path: /THE_SAME_VALUE_AS_MAUBOT_STATUS_WEBHOOK_INSTANCE
    method: POST
-   room: '!ROOMIDENTIFIER'
+   room: '!ROOMIDENTIFIER_FROM_DEVELOPER_OPTIONS_IN_ROOM_INFORMATION'
    message: |-
         {{ json.title }}  
         {{ json.body }}
