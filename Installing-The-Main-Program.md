@@ -23,6 +23,7 @@ agaetr is designed for Linux-like systems and requires the following standard to
 - [pandoc](https://pandoc.org/) - Document converter
 - [html-xml-utils](https://www.w3.org/Tools/HTML-XML-utils/README) - HTML/XML utilities
 - [pup](https://github.com/EricChiang/pup) - Command-line HTML parser
+- [go-sendxmpp](https://salsa.debian.org/mdosch/go-sendxmpp) - XMPP/Jabber message sender for the optional XMPP output
 
 #### Package Management
 - [pipx](https://pipx.pypa.io/stable/installation/) - Python application installer
@@ -32,7 +33,8 @@ On Debian/Ubuntu systems, install most dependencies with:
 ```bash
 sudo apt install xmlstarlet html-xml-utils pandoc lynx imagemagick detox \
     python3 bash wget gawk grep curl sed pipx python3-platformdirs \
-    python3-configargparse python3-requests python3-feedparser python3-bs4 pup
+    python3-configargparse python3-requests python3-feedparser python3-bs4 pup \
+    go-sendxmpp
 ```
 
 ### Python Dependencies
@@ -124,6 +126,7 @@ Available output services:
 - `daily_posts.sh` - Daily post compilation
 - `email.sh` - Email notifications
 - `jpg_capture.sh` - Screenshot capture as JPG
+- `matrix.sh` - Matrix posting via Maubot webhook
 - `pdf_capture.sh` - Web page capture as PDF
 - `pixelfed.sh` - Pixelfed image sharing
 - `png_capture.sh` - Screenshot capture as PNG
@@ -133,6 +136,7 @@ Available output services:
 - `tumblr.sh` - Tumblr posting
 - `wallabag.sh` - Wallabag read-later
 - `wayback.sh` - Internet Archive
+- `xmpp.sh` - XMPP/Jabber posting via `go-sendxmpp`
 
 #### For URL Shortening Services
 

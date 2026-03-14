@@ -204,6 +204,39 @@ It is intended to work with the **maubot-webhook** plugin:
 ln -s $PWD/out_avail/matrix.sh $PWD/out_enabled/matrix.sh
 ```
 
+### XMPP / Jabber
+
+**Required Tool**: [go-sendxmpp](https://salsa.debian.org/mdosch/go-sendxmpp)
+
+**Installation**:
+```bash
+sudo apt install go-sendxmpp
+```
+
+If your distribution does not package it, install the binary according to the upstream project and make sure `go-sendxmpp` is available in your `PATH`.
+
+**Setup**:
+1. Choose the XMPP account that will send the message and the conference room to receive it.
+2. Configure in `agaetr.ini`:
+   ```ini
+   JID=username@xmpp.server.com
+   JPW=your_xmpp_password
+   JCONFERENCE=roomid@conference.xmpp.server.com
+   ```
+3. Confirm `go-sendxmpp` is installed:
+   ```bash
+   command -v go-sendxmpp
+   ```
+
+**Enable Service**:
+```bash
+ln -s $PWD/out_avail/xmpp.sh $PWD/out_enabled/xmpp.sh
+```
+
+**Note**:
+- The current sender posts to the conference configured in `JCONFERENCE`.
+- Credentials are currently read directly from `agaetr.ini`, so treat that file as sensitive.
+
 ## URL and Archive Services
 
 ### YOURLS (URL Shortening)
