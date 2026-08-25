@@ -21,6 +21,7 @@ agaetr is controlled through the main script `agaetr.sh` with various command-li
 #### Feed Operations
 - `--pull`: Download and process configured RSS feeds
 - `--push`: Send queued items to enabled output services
+- `--loud`: Enable verbose logging. This can be placed before or after `--push`.
 
 #### Single Item Operations
 - `--url [URL]`: Add a single URL to the outbound queue
@@ -41,6 +42,11 @@ agaetr is controlled through the main script `agaetr.sh` with various command-li
 **Send all queued items to enabled services**:
 ```bash
 ./agaetr.sh --push
+```
+
+**Send queued items with verbose logging**:
+```bash
+./agaetr.sh --push --loud
 ```
 
 **Pull and push in one command**:
@@ -77,6 +83,8 @@ agaetr is controlled through the main script `agaetr.sh` with various command-li
    - Applies content warning rules
    - Sends to all enabled output services
    - Marks item as processed
+
+If the queue is empty, `--push` now exits cleanly without rotating queue files.
 
 ### Data Flow
 

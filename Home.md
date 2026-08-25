@@ -19,6 +19,14 @@ A modular system to take a list of RSS feeds (or user input of a single url!), p
 - **Modular Architecture**: Easy to add new services and customize behavior
 - **Archival Support**: Integration with Wayback Machine for link preservation
 
+## Recent Reliability Notes
+
+- Queue rows that end with an empty description field are now handled correctly during `--push`.
+- `--push --loud` works regardless of whether `--loud` appears before or after `--push`.
+- If URL cleanup or archive lookup fails, agaetr now keeps the original article URL instead of posting without one.
+- Mastodon and Bluesky sender wrappers now avoid `eval` and use safer command construction.
+- A parsed tag that exactly matches a CW keyword, such as `uspol`, now directly triggers that content warning for future queued items.
+
 ### Example Input Sources
 - dlvr.it
 - Shaarli instances

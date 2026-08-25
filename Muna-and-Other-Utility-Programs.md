@@ -27,6 +27,7 @@ muna solves common URL problems:
 - Expands shortened URLs
 - Cleans up marketing wrapper URLs
 - Provides consistent URL formatting
+- Keeps the original URL when it cannot safely determine a better destination
 
 ### Features
 
@@ -46,6 +47,8 @@ muna solves common URL problems:
 
 #### Within agaetr
 muna is automatically called during the push phase to clean URLs before posting.
+
+If a probe fails or the Internet Archive has no capture, agaetr now keeps the original URL rather than blanking the link field.
 
 #### Integration with Other Tools
 ```bash
@@ -200,4 +203,3 @@ daily_blog_email_from=your-email@example.com
 Go-based utility for posting to Tumblr. Depreciated in favor of the [Python implementation](https://github.com/uriel1998/python_tumblr_poster).
 
 Here for historical purposes.
-
